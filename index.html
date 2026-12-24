@@ -1,0 +1,1209 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Pan y Vida</title>
+<meta name="description" content="Pan y Vida: únete y ayúdanos a bendecir vidas. Comida, medicamentos y esperanza para las personas más necesitadas de República Dominicana." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Source+Serif+4:ital,opsz,wght@1,8..60,500;1,8..60,600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#fbfaf6; --surface:#ffffff; --ink:#2c2c1e; --muted:#5d5d4c;
+    --olive:#6e6e3e; --olive-deep:#45451f; --olive-soft:#eef0e2;
+    --terra:#c05a3e; --terra-deep:#a04a30; --terra-soft:#f9ece6;
+    --line:#e3e1d2; --track:#e7e5d5;
+    --shadow:0 18px 44px rgba(69,69,31,.13);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#17180f; --surface:#212216; --ink:#f2f1e4; --muted:#b9b9a2;
+      --olive:#a9ab6e; --olive-deep:#d7d8ae; --olive-soft:#2a2b1b;
+      --terra:#d97c5c; --terra-deep:#e59a7d; --terra-soft:#33221a;
+      --line:#383927; --track:#34351f;
+      --shadow:0 18px 44px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important} }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+    line-height:1.55; -webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  img{max-width:100%; display:block}
+  a{color:inherit}
+  .wrap{width:min(1060px,100% - 40px); margin-inline:auto}
+
+  /* Top bar */
+  .topbar{
+    position:sticky; top:0; z-index:20;
+    background:color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar-in{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:8px 0}
+  .brand{display:flex; align-items:center; gap:10px; text-decoration:none; min-height:44px}
+  .brand img{width:44px; height:34px; object-fit:contain; background:#fff; border-radius:8px; padding:2px}
+  .brand b{font-size:1.02rem; letter-spacing:.14em; color:var(--olive-deep)}
+  .lang{display:flex; border:1.5px solid var(--olive); border-radius:999px; overflow:hidden}
+  .lang button{
+    appearance:none; border:0; background:transparent; color:var(--olive-deep);
+    font:inherit; font-weight:700; font-size:.9rem; padding:0 18px; min-height:40px; cursor:pointer;
+  }
+  .lang button[aria-pressed="true"]{background:var(--olive); color:#fff}
+  @media (prefers-color-scheme: dark){ .lang button[aria-pressed="true"]{color:#17180f} }
+
+  /* Hero */
+  .hero{padding:44px 0 54px}
+  .hero-grid{display:grid; gap:36px; align-items:center}
+  @media (min-width:860px){ .hero-grid{grid-template-columns:1.05fr .95fr} .hero{padding:64px 0 72px} }
+  .logo-card{background:#fff; border-radius:24px; box-shadow:var(--shadow); padding:26px 22px 14px}
+  .logo-card img{width:min(430px,100%); margin-inline:auto}
+  .hero-side{display:grid; gap:16px}
+  .mini-goal{
+    display:block; text-decoration:none; background:var(--surface); border:1px solid var(--line);
+    border-radius:20px; box-shadow:var(--shadow); padding:18px 20px 8px;
+  }
+  .mini-goal-text{display:block; font-size:1.08rem; font-weight:700; line-height:1.35; text-wrap:balance}
+  .mini-goal-text b{color:var(--terra); font-size:1.3rem}
+  .mini-goal-note{display:block; margin-top:4px; color:var(--muted); font-size:.93rem; font-weight:600}
+  .mini-goal .bar{display:block; height:14px; margin-top:14px}
+  .mini-goal .bar-marks{display:block; height:38px; margin-top:6px; font-size:.85rem}
+  h1{font-size:clamp(2rem,6vw,3.3rem); line-height:1.08; margin:0 0 16px; letter-spacing:-.01em; text-wrap:balance}
+  h1 .terra{color:var(--terra)}
+  .lede{font-size:1.13rem; color:var(--muted); margin:0 0 14px; max-width:34em}
+  .lede b{color:var(--ink)}
+  .verse{font-family:"Source Serif 4",Georgia,serif; font-style:italic; font-size:1.12rem; color:var(--terra-deep); margin:0 0 28px}
+  .cta-row{display:flex; flex-wrap:wrap; gap:12px}
+  .btn{
+    display:inline-flex; align-items:center; gap:9px; text-decoration:none; font-weight:700;
+    padding:14px 24px; border-radius:999px; min-height:52px; font-size:1rem; transition:transform .15s ease, background .15s ease;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn-primary{background:var(--terra); color:#fff}
+  .btn-primary:hover{background:var(--terra-deep)}
+  @media (prefers-color-scheme: dark){ .btn-primary{color:#221208} .btn-primary:hover{background:var(--terra)} }
+  .btn-ghost{border:1.5px solid var(--olive); color:var(--olive-deep)}
+  .btn-ghost:hover{background:var(--olive-soft)}
+  .btn svg{flex:none}
+  .hero-note{margin:18px 0 0; color:var(--muted); font-size:1rem; max-width:32em}
+  .hero-note b{color:var(--terra-deep)}
+  .hero-contact{margin:20px 0 0; color:var(--muted); font-size:.98rem; display:flex; flex-wrap:wrap; gap:6px 10px; align-items:center}
+  .hero-contact a{font-weight:800; color:var(--olive-deep); text-decoration:none; padding:8px 2px; min-height:44px; display:inline-flex; align-items:center; overflow-wrap:anywhere}
+  .hero-contact a:hover{color:var(--terra-deep); text-decoration:underline}
+
+  /* Featured posts */
+  .reel-section{background:var(--olive-deep); color:#f4f4e6; padding:56px 0 60px}
+  @media (prefers-color-scheme: dark){ .reel-section{background:#22230f} }
+  .reel-copy{max-width:44em; margin-bottom:34px}
+  .reel-copy h2{color:#fff}
+  .reel-copy p{color:#e6e7d2; font-size:1.1rem; margin:0}
+  .posts-grid{display:grid; gap:26px; align-items:start}
+  @media (min-width:700px){ .posts-grid{grid-template-columns:1fr 1fr} }
+  .post-card{
+    background:color-mix(in srgb, #fff 7%, transparent);
+    border:1px solid color-mix(in srgb, #fff 16%, transparent);
+    border-radius:26px; padding:20px 20px 24px;
+  }
+  .post-meta{padding:20px 4px 0}
+  .post-date{
+    display:inline-block; background:var(--terra); color:#fff; font-weight:800; font-size:.88rem;
+    padding:7px 14px; border-radius:16px; margin-bottom:12px; line-height:1.35;
+  }
+  .post-meta h3{margin:0 0 6px; font-size:1.22rem; color:#fff; line-height:1.3}
+  .post-meta p{margin:0 0 18px; color:#e6e7d2}
+  .reel-watch{
+    display:inline-flex; align-items:center; gap:9px; background:#fff; color:#45451f;
+    font-weight:800; text-decoration:none; padding:12px 22px; border-radius:999px; min-height:50px;
+  }
+  .reel-watch:hover{background:var(--terra-soft)}
+  .reel-frame{
+    position:relative; width:min(430px,100%); aspect-ratio:4/5; margin-inline:auto;
+    background:#2e2f1a; border-radius:22px; overflow:hidden; box-shadow:0 24px 54px rgba(0,0,0,.35);
+  }
+  .reel-frame.playing{aspect-ratio:auto; height:680px}
+  @media (max-width:480px){ .reel-frame.playing{height:620px} }
+  .cover-btn{
+    position:absolute; inset:0; width:100%; height:100%; padding:0; border:0;
+    background:none; cursor:pointer; display:block; font:inherit;
+  }
+  .cover-btn img{width:100%; height:100%; object-fit:cover; object-position:50% 38%}
+  .cover-btn:focus-visible{outline:3px solid #fff; outline-offset:-3px}
+  .cover-shade{
+    position:absolute; inset:auto 0 0 0; height:46%; pointer-events:none;
+    background:linear-gradient(transparent, rgba(18,18,6,.78));
+  }
+  .cover-badge{
+    position:absolute; top:14px; left:14px; background:rgba(18,18,6,.72); color:#fff;
+    font-weight:800; font-size:.82rem; letter-spacing:.04em; padding:7px 13px; border-radius:999px;
+  }
+  .cover-play{
+    position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+    width:78px; height:78px; border-radius:50%; background:var(--terra); color:#fff;
+    display:grid; place-items:center; box-shadow:0 14px 34px rgba(0,0,0,.4);
+    transition:transform .15s ease;
+  }
+  .cover-btn:hover .cover-play{transform:translate(-50%,-50%) scale(1.07)}
+  .cover-label{
+    position:absolute; left:18px; right:18px; bottom:16px; color:#fff;
+    font-weight:800; font-size:1.02rem; text-align:left; line-height:1.35;
+  }
+  .reel-frame iframe{position:absolute; inset:0; width:100%; height:100%; border:0; background:transparent}
+
+  /* Photo & video gallery */
+  .gallery-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+  @media (min-width:900px){ .gallery-grid{grid-template-columns:repeat(4,1fr); gap:18px} }
+  .gallery-item{margin:0}
+  .gallery-item a{
+    display:block; position:relative; border-radius:20px; overflow:hidden; text-decoration:none;
+    box-shadow:var(--shadow); background:var(--olive-soft);
+  }
+  .gallery-item img{width:100%; aspect-ratio:3/4; object-fit:cover; object-position:50% 38%}
+  .gallery-item a:focus-visible{outline:3px solid var(--terra); outline-offset:3px}
+  .gallery-cap{
+    position:absolute; inset:auto 0 0 0; padding:34px 14px 13px; color:#fff;
+    background:linear-gradient(transparent, rgba(18,18,6,.82));
+  }
+  .gallery-cap b{display:block; font-size:.98rem; line-height:1.3}
+  .gallery-cap span{display:block; font-size:.85rem; opacity:.92; margin-top:3px; font-weight:600}
+  .gallery-cap .gallery-open{color:#ffd9c9; font-weight:800; margin-top:7px}
+
+  section{padding:52px 0}
+  .band{background:var(--olive-soft)}
+  .band-terra{background:var(--terra-soft)}
+  h2{font-size:clamp(1.55rem,4.4vw,2.2rem); line-height:1.15; margin:0 0 12px; text-wrap:balance}
+  .section-lede{color:var(--muted); font-size:1.06rem; max-width:44em; margin:0 0 30px}
+  .section-lede b{color:var(--ink)}
+
+  /* What is Pan y Vida / join */
+  .about-text{max-width:46em; font-size:1.08rem; margin:0 0 14px}
+  .about-text b{color:var(--terra-deep)}
+  .imagine{
+    margin:30px 0 0; background:var(--surface); border:1px solid var(--line); border-radius:22px;
+    padding:28px 26px; text-align:center;
+  }
+  .imagine p{
+    margin:0 auto; max-width:32em; font-family:"Source Serif 4",Georgia,serif; font-style:italic;
+    font-size:clamp(1.25rem,3.4vw,1.6rem); line-height:1.4; color:var(--terra-deep); text-wrap:balance;
+  }
+  .join-grid{display:grid; gap:16px; margin-top:32px}
+  @media (min-width:900px){ .join-grid{grid-template-columns:repeat(3,1fr)} }
+  .join-card{
+    background:var(--surface); border:1px solid var(--line); border-radius:22px;
+    padding:28px 26px; display:flex; flex-direction:column; gap:10px;
+  }
+  .join-card svg{color:var(--terra)}
+  .join-card h3{margin:0; font-size:1.3rem; line-height:1.25}
+  .join-card p{margin:0; color:var(--muted)}
+  .join-card .btn{align-self:flex-start; margin-top:auto}
+  .join-card p.join-close{margin-top:auto; padding-top:8px; color:var(--terra-deep); font-weight:700}
+  .needs{
+    margin-top:16px; background:var(--surface); border:1px solid var(--line);
+    border-radius:22px; padding:28px 26px;
+  }
+  .needs h3{margin:0 0 8px; font-size:1.3rem; line-height:1.25}
+  .needs>p{margin:0; color:var(--muted); max-width:46em}
+  .needs .uses{margin-top:20px}
+  .needs .uses li{background:var(--terra-soft); color:var(--terra-deep)}
+  .needs .uses li.need-first{background:var(--terra); color:#fff; font-weight:800; font-size:1.02rem}
+  @media (prefers-color-scheme: dark){ .needs .uses li.need-first{color:#221208} }
+  .needs-open{
+    margin:18px 0 0; font-family:"Source Serif 4",Georgia,serif; font-style:italic;
+    font-size:clamp(1.3rem,3.6vw,1.7rem); line-height:1.35; color:var(--terra-deep); text-wrap:balance;
+  }
+  .needs-note{margin:20px 0 0; color:var(--muted); max-width:46em}
+  .needs-note b{color:var(--ink)}
+  .needs-note a{font-weight:800; color:var(--olive-deep); overflow-wrap:anywhere}
+
+  /* What we bring / next */
+  .bring{border-top:1px solid var(--line)}
+  .bring-row{
+    display:grid; grid-template-columns:52px 1fr; gap:6px 18px;
+    padding:22px 2px; border-bottom:1px solid var(--line); align-items:start;
+  }
+  .bring-num{
+    font-weight:800; color:var(--terra); font-size:1.05rem;
+    border:1.5px solid var(--terra); border-radius:50%; width:42px; height:42px;
+    display:grid; place-items:center; margin-top:2px;
+  }
+  .bring-row h3{margin:0 0 4px; font-size:1.18rem}
+  .bring-row p{margin:0; color:var(--muted); max-width:40em}
+  .next-note{
+    margin-top:28px; background:var(--surface); border:1px solid var(--line);
+    border-radius:20px; padding:24px 26px; font-size:1.06rem; max-width:52em;
+  }
+  .next-note b{color:var(--terra-deep)}
+  .next-note p{margin:0}
+
+  /* Goal */
+  .goal-card{background:var(--surface); border:1px solid var(--line); border-radius:24px; box-shadow:var(--shadow); padding:28px 24px}
+  @media (min-width:700px){ .goal-card{padding:38px 40px} }
+  .goal-banner{
+    background:var(--terra); color:#fff; border-radius:18px; padding:22px 24px; margin-bottom:30px;
+    font-size:clamp(1.15rem,3.4vw,1.45rem); font-weight:800; line-height:1.35; text-wrap:balance;
+  }
+  @media (prefers-color-scheme: dark){ .goal-banner{color:#221208} }
+  .goal-figures{display:flex; flex-wrap:wrap; gap:18px 44px; margin-bottom:26px}
+  .figure b{display:block; font-size:clamp(1.9rem,6vw,2.7rem); line-height:1; color:var(--terra)}
+  .figure.olive b{color:var(--olive-deep)}
+  .figure span{display:block; margin-top:6px; color:var(--muted); font-weight:600; font-size:.95rem; max-width:16em}
+  .bar{position:relative; height:26px; border-radius:999px; background:var(--track); overflow:hidden}
+  .bar-first{
+    position:absolute; inset:0 auto 0 0; width:25%;
+    background:repeating-linear-gradient(-45deg, var(--terra) 0 12px, var(--terra-deep) 12px 24px);
+    border-radius:999px 0 0 999px;
+  }
+  .bar-rest{position:absolute; inset:0 0 0 25%; background:color-mix(in srgb, var(--olive) 34%, transparent)}
+  .bar-marks{position:relative; height:44px; margin-top:8px; font-weight:700; font-size:.92rem}
+  .bar-marks span{position:absolute; transform:translateX(-50%); white-space:nowrap; text-align:center}
+  .bar-marks .m0{left:0; transform:none; color:var(--muted)}
+  .bar-marks .m500{left:25%; color:var(--terra-deep)}
+  .bar-marks .m2000{left:100%; transform:translateX(-100%); color:var(--olive-deep)}
+  .bar-marks small{display:block; font-weight:600; color:var(--muted); font-size:.8rem}
+  .goal-note{color:var(--muted); margin:6px 0 0; max-width:46em}
+  .goal-note b{color:var(--ink)}
+  .uses{display:flex; flex-wrap:wrap; gap:9px; margin:24px 0 0; padding:0; list-style:none}
+  .uses li{background:var(--olive-soft); color:var(--olive-deep); font-weight:600; font-size:.94rem; padding:9px 15px; border-radius:999px}
+
+  /* Price comparison */
+  .prices{margin-top:38px; border-top:1px solid var(--line); padding-top:30px}
+  .prices h3{margin:0 0 8px; font-size:1.35rem; line-height:1.25}
+  .prices-lede{margin:0 0 22px; color:var(--muted); max-width:46em}
+  .prices-lede b{color:var(--ink)}
+  .store-grid{display:grid; gap:14px}
+  @media (min-width:700px){ .store-grid{grid-template-columns:repeat(3,1fr)} }
+  .store-card{background:var(--olive-soft); border-radius:18px; padding:20px 22px}
+  .store-card .store-name{font-weight:800; color:var(--olive-deep); font-size:1.02rem}
+  .store-card .store-price{display:block; font-size:1.9rem; font-weight:800; line-height:1.15; margin:6px 0 4px}
+  .store-card .store-what{color:var(--muted); font-size:.92rem; font-weight:600}
+  .price-list{margin:26px 0 0; padding:0; list-style:none; border-top:1px solid var(--line)}
+  .price-list li{
+    display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:2px 18px;
+    padding:13px 2px; border-bottom:1px solid var(--line);
+  }
+  .price-list .item{font-weight:600}
+  .price-list .item small{display:block; color:var(--muted); font-weight:500; font-size:.88rem}
+  .price-list .price{font-weight:800; color:var(--terra-deep); white-space:nowrap; font-size:1.05rem}
+  .prices-source{margin:18px 0 0; color:var(--muted); font-size:.92rem; max-width:50em}
+  .prices-reach{
+    margin-top:24px; background:var(--terra-soft); border-radius:18px; padding:22px 24px;
+    font-size:1.08rem; line-height:1.5;
+  }
+  .prices-reach b{color:var(--terra-deep)}
+  .prices-reach p{margin:0}
+
+  /* Amount picker */
+  .amounts{margin-top:34px; border-top:1px solid var(--line); padding-top:26px}
+  .amounts h3{margin:0 0 6px; font-size:1.15rem}
+  .amounts p{margin:0 0 16px; color:var(--muted)}
+  .chips{display:flex; flex-wrap:wrap; gap:10px}
+  .chip{
+    appearance:none; font:inherit; font-weight:800; font-size:1.02rem; cursor:pointer;
+    border:1.5px solid var(--olive); background:transparent; color:var(--olive-deep);
+    border-radius:999px; padding:0 22px; min-height:48px;
+  }
+  .chip[aria-pressed="true"]{background:var(--olive); color:#fff}
+  @media (prefers-color-scheme: dark){ .chip[aria-pressed="true"]{color:#17180f} }
+  .amount-result{margin:18px 0 0; font-size:1.08rem; font-weight:600; min-height:1.6em}
+  .amount-result b{color:var(--terra-deep)}
+
+  /* Proof / transparency */
+  .proof-grid{display:grid; gap:16px}
+  @media (min-width:760px){ .proof-grid{grid-template-columns:1fr 1fr 1fr} }
+  .proof-slot{
+    border:2px dashed color-mix(in srgb, var(--olive) 55%, transparent);
+    border-radius:20px; padding:30px 22px; text-align:center; color:var(--muted);
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; min-height:210px;
+  }
+  .proof-slot svg{color:var(--olive)}
+  .proof-slot b{color:var(--ink); font-size:1.02rem}
+  .proof-slot p{margin:0; font-size:.95rem; max-width:24em}
+  .proof-ig{
+    background:var(--olive-deep); color:#f4f4e6; border-radius:20px; padding:30px 24px;
+    display:flex; flex-direction:column; justify-content:center; gap:10px; min-height:210px;
+  }
+  @media (prefers-color-scheme: dark){ .proof-ig{background:#2e2f1a; color:#f2f1e4} }
+  .proof-ig b{font-size:1.15rem; line-height:1.3}
+  .proof-ig p{margin:0; opacity:.85; font-size:.97rem}
+  .proof-ig a{
+    align-self:flex-start; margin-top:8px; background:#fff; color:#45451f; font-weight:800;
+    text-decoration:none; padding:12px 20px; border-radius:999px; min-height:48px;
+    display:inline-flex; align-items:center; gap:8px;
+  }
+
+  /* How to give */
+  .steps{display:grid; gap:16px; counter-reset:step}
+  @media (min-width:760px){ .steps{grid-template-columns:repeat(3,1fr)} }
+  .step{background:var(--surface); border:1px solid var(--line); border-radius:20px; padding:24px}
+  .step::before{
+    counter-increment:step; content:counter(step);
+    display:grid; place-items:center; width:40px; height:40px; border-radius:50%;
+    background:var(--terra); color:#fff; font-weight:800; font-size:1.05rem; margin-bottom:14px;
+  }
+  @media (prefers-color-scheme: dark){ .step::before{color:#221208} }
+  .step h3{margin:0 0 6px; font-size:1.1rem}
+  .step p{margin:0; color:var(--muted)}
+  .give-cta{text-align:center; margin-top:34px; display:flex; flex-wrap:wrap; gap:12px; justify-content:center}
+  .give-cta .btn{font-size:1.08rem; padding:16px 32px}
+  .contact-box{
+    margin:34px auto 0; max-width:52em; background:var(--surface); border:1px solid var(--line);
+    border-radius:22px; padding:28px 24px; text-align:center;
+  }
+  .contact-box h3{margin:0 0 8px; font-size:1.3rem}
+  .contact-box p{margin:0 auto 20px; color:var(--muted); max-width:38em}
+  .contact-links{display:flex; flex-wrap:wrap; gap:12px; justify-content:center}
+  .contact-links .btn{overflow-wrap:anywhere; text-align:center; justify-content:center}
+  .transparency{margin:34px auto 0; max-width:46em; text-align:center; color:var(--muted); font-size:.97rem}
+
+  footer{padding:44px 0 calc(40px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))); text-align:center}
+  footer img{width:120px; margin:0 auto 14px; background:#fff; border-radius:14px; padding:8px}
+  footer .verse{margin:0 0 10px}
+  footer p{margin:0; color:var(--muted); font-size:.94rem}
+  footer a{font-weight:700; color:var(--olive-deep); display:inline-block; padding:10px 6px; min-height:44px}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#inicio" aria-label="Pan y Vida">
+      <img src="assets/marca-pan-y-vida.webp" alt="" />
+      <b>PAN Y VIDA</b>
+    </a>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button type="button" id="lang-es" aria-pressed="true">ES</button>
+      <button type="button" id="lang-en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="inicio">
+  <!-- Hero: invitation -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1 data-i18n="heroTitle"></h1>
+        <p class="lede" data-i18n="heroLede"></p>
+        <p class="verse" data-i18n="verse"></p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://ko-fi.com/panyvida" target="_blank" rel="noopener">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            <span data-i18n="ctaGive"></span>
+          </a>
+          <a class="btn btn-ghost" href="https://www.instagram.com/dextermusicrd2/" target="_blank" rel="noopener">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span data-i18n="ctaVolunteer"></span>
+          </a>
+        </div>
+        <p class="hero-note" data-i18n="heroNote"></p>
+        <p class="hero-contact">
+          <span data-i18n="heroContact"></span>
+          <a href="mailto:panyvida.contacto@gmail.com">panyvida.contacto@gmail.com</a>
+          <span aria-hidden="true">·</span>
+          <a href="https://www.instagram.com/dextermusicrd2/" target="_blank" rel="noopener">Instagram @dextermusicrd2</a>
+        </p>
+      </div>
+      <div class="hero-side">
+        <a class="mini-goal" href="#meta">
+          <span class="mini-goal-text" data-i18n="miniGoal"></span>
+          <span class="mini-goal-note" data-i18n="miniGoalNote"></span>
+          <span class="bar" role="img" data-i18n-aria="barAria">
+            <span class="bar-first"></span>
+            <span class="bar-rest"></span>
+          </span>
+          <span class="bar-marks" aria-hidden="true">
+            <span class="m0">$0</span>
+            <span class="m500">$500<small data-i18n="markFirst"></small></span>
+            <span class="m2000">$2,000<small data-i18n="markBig"></small></span>
+          </span>
+        </a>
+        <div class="logo-card">
+          <img src="assets/logo-pan-y-vida.webp" alt="Logo de Pan y Vida: una mano en verde oliva ofreciendo un pan dentro de un corazón terracota. Yo soy el pan de vida — Juan 6:35" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- What we have done -->
+  <section class="reel-section" aria-labelledby="reel-h">
+    <div class="wrap">
+      <div class="reel-copy">
+        <h2 id="reel-h" data-i18n="reelTitle"></h2>
+        <p data-i18n="reelLede"></p>
+      </div>
+      <div class="posts-grid">
+        <article class="post-card">
+          <div class="reel-frame">
+            <button type="button" class="cover-btn" data-embed="https://www.instagram.com/reel/DcYvcpRoWMp/embed/">
+              <img src="assets/foto-jornada-palo-blanco.jpg" alt="Dexter entregando una bolsa con ayuda desde una caja de cartón durante la jornada en el Batey Palo Blanco" data-alt-es="Dexter entregando una bolsa con ayuda desde una caja de cartón durante la jornada en el Batey Palo Blanco" data-alt-en="Dexter handing out a bag of supplies from a cardboard box during the outreach in Batey Palo Blanco" loading="lazy" />
+              <span class="cover-shade" aria-hidden="true"></span>
+              <span class="cover-badge" data-i18n="badgeVideo"></span>
+              <span class="cover-play" aria-hidden="true">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="7 4 20 12 7 20 7 4"/></svg>
+              </span>
+              <span class="cover-label" data-i18n="tapWatch"></span>
+            </button>
+          </div>
+          <div class="post-meta">
+            <span class="post-date" data-i18n="post1Date"></span>
+            <h3 data-i18n="post1Title"></h3>
+            <p data-i18n="post1Desc"></p>
+            <a class="reel-watch" href="https://www.instagram.com/reel/DcYvcpRoWMp/" target="_blank" rel="noopener">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.15" fill="currentColor" stroke="none"/></svg>
+              <span data-i18n="reelWatch"></span>
+            </a>
+          </div>
+        </article>
+        <article class="post-card">
+          <div class="reel-frame">
+            <button type="button" class="cover-btn" data-embed="https://www.instagram.com/p/DcWmZQlkRNV/embed/">
+              <img src="assets/foto-carrusel-palo-blanco.jpg" alt="Casa del Batey Palo Blanco, con el nombre del batey escrito sobre el cielo en la foto" data-alt-es="Casa del Batey Palo Blanco, con el nombre del batey escrito sobre el cielo en la foto" data-alt-en="A home in Batey Palo Blanco, with the batey name written across the sky in the photo" loading="lazy" />
+              <span class="cover-shade" aria-hidden="true"></span>
+              <span class="cover-badge" data-i18n="badgePhotos"></span>
+              <span class="cover-play" aria-hidden="true">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="7 4 20 12 7 20 7 4"/></svg>
+              </span>
+              <span class="cover-label" data-i18n="tapPhotos"></span>
+            </button>
+          </div>
+          <div class="post-meta">
+            <span class="post-date" data-i18n="post2Date"></span>
+            <h3 data-i18n="post2Title"></h3>
+            <p data-i18n="post2Desc"></p>
+            <a class="reel-watch" href="https://www.instagram.com/p/DcWmZQlkRNV/" target="_blank" rel="noopener">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.15" fill="currentColor" stroke="none"/></svg>
+              <span data-i18n="reelWatch"></span>
+            </a>
+          </div>
+        </article>
+        <article class="post-card">
+          <div class="reel-frame">
+            <button type="button" class="cover-btn" data-embed="https://www.instagram.com/reel/DcJXtWLR1PA/embed/">
+              <img src="assets/foto-convocatoria.jpg" alt="Casas verdes del batey con una silla azul en el patio de tierra" data-alt-es="Casas verdes del batey con una silla azul en el patio de tierra" data-alt-en="Green houses in the batey with a blue chair in the dirt yard" loading="lazy" />
+              <span class="cover-shade" aria-hidden="true"></span>
+              <span class="cover-badge" data-i18n="badgeVideo"></span>
+              <span class="cover-play" aria-hidden="true">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="7 4 20 12 7 20 7 4"/></svg>
+              </span>
+              <span class="cover-label" data-i18n="tapWatch"></span>
+            </button>
+          </div>
+          <div class="post-meta">
+            <span class="post-date" data-i18n="post3Date"></span>
+            <h3 data-i18n="post3Title"></h3>
+            <p data-i18n="post3Desc"></p>
+            <a class="reel-watch" href="https://www.instagram.com/reel/DcJXtWLR1PA/" target="_blank" rel="noopener">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.15" fill="currentColor" stroke="none"/></svg>
+              <span data-i18n="reelWatch"></span>
+            </a>
+          </div>
+        </article>
+        <article class="post-card">
+          <div class="reel-frame">
+            <button type="button" class="cover-btn" data-embed="https://www.instagram.com/reel/DcEjUEBJ2jh/embed/">
+              <img src="assets/foto-palo-bonito.jpg" alt="Casa amarilla en el Batey Palo Bonito con ropa tendida afuera" data-alt-es="Casa amarilla en el Batey Palo Bonito con ropa tendida afuera" data-alt-en="A yellow house in Batey Palo Bonito with laundry hanging outside" loading="lazy" />
+              <span class="cover-shade" aria-hidden="true"></span>
+              <span class="cover-badge" data-i18n="badgeVideo"></span>
+              <span class="cover-play" aria-hidden="true">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="7 4 20 12 7 20 7 4"/></svg>
+              </span>
+              <span class="cover-label" data-i18n="tapWatch"></span>
+            </button>
+          </div>
+          <div class="post-meta">
+            <span class="post-date" data-i18n="post4Date"></span>
+            <h3 data-i18n="post4Title"></h3>
+            <p data-i18n="post4Desc"></p>
+            <a class="reel-watch" href="https://www.instagram.com/reel/DcEjUEBJ2jh/" target="_blank" rel="noopener">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.15" fill="currentColor" stroke="none"/></svg>
+              <span data-i18n="reelWatch"></span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- What is Pan y Vida + join us -->
+  <section class="band" aria-labelledby="about-h">
+    <div class="wrap">
+      <h2 id="about-h" data-i18n="aboutTitle"></h2>
+      <p class="about-text" data-i18n="about1"></p>
+      <p class="about-text" data-i18n="about2"></p>
+      <p class="about-text" data-i18n="about3"></p>
+      <p class="about-text" data-i18n="about4"></p>
+      <p class="about-text" data-i18n="about5"></p>
+      <div class="imagine">
+        <p data-i18n="imagine"></p>
+      </div>
+      <div class="join-grid">
+        <div class="join-card">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <h3 data-i18n="joinGiveT"></h3>
+          <p data-i18n="joinGiveP"></p>
+          <a class="btn btn-primary" href="https://ko-fi.com/panyvida" target="_blank" rel="noopener"><span data-i18n="ctaGive"></span></a>
+        </div>
+        <div class="join-card">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+          <h3 data-i18n="joinSendT"></h3>
+          <p data-i18n="joinSendP"></p>
+          <a class="btn btn-ghost" href="mailto:panyvida.contacto@gmail.com"><span data-i18n="ctaSend"></span></a>
+        </div>
+        <div class="join-card">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <h3 data-i18n="joinComeT"></h3>
+          <p data-i18n="joinComeP"></p>
+          <p class="join-close" data-i18n="joinComeClose"></p>
+        </div>
+      </div>
+      <div class="needs">
+        <h3 data-i18n="needsTitle"></h3>
+        <p data-i18n="needsLede"></p>
+        <p class="needs-open" data-i18n="needsOpen"></p>
+        <ul class="uses">
+          <li class="need-first" data-i18n="need13"></li>
+          <li data-i18n="need14"></li>
+          <li data-i18n="need20"></li>
+          <li data-i18n="need15"></li>
+          <li data-i18n="need21"></li>
+          <li data-i18n="need2"></li>
+          <li data-i18n="need16"></li>
+          <li data-i18n="need18"></li>
+          <li data-i18n="need11"></li>
+          <li data-i18n="need12"></li>
+          <li data-i18n="need1"></li>
+          <li data-i18n="need3"></li>
+          <li data-i18n="need4"></li>
+          <li data-i18n="need5"></li>
+          <li data-i18n="need6"></li>
+          <li data-i18n="need7"></li>
+          <li data-i18n="need8"></li>
+          <li data-i18n="need9"></li>
+          <li data-i18n="need10"></li>
+        </ul>
+        <p class="needs-note"><span data-i18n="needsNote"></span>
+          <a href="mailto:panyvida.contacto@gmail.com">panyvida.contacto@gmail.com</a>
+          <span data-i18n="needsNoteOr"></span>
+          <a href="https://www.instagram.com/dextermusicrd2/" target="_blank" rel="noopener">@dextermusicrd2</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Photos and videos -->
+  <section aria-labelledby="gallery-h">
+    <div class="wrap">
+      <h2 id="gallery-h" data-i18n="galleryTitle"></h2>
+      <p class="section-lede" data-i18n="galleryLede"></p>
+      <div class="gallery-grid">
+        <figure class="gallery-item">
+          <a href="https://www.instagram.com/reel/DcYvcpRoWMp/" target="_blank" rel="noopener">
+            <img src="assets/foto-jornada-palo-blanco.jpg" alt="Dexter entregando una bolsa con ayuda desde una caja de cartón durante la jornada en el Batey Palo Blanco" data-alt-es="Dexter entregando una bolsa con ayuda desde una caja de cartón durante la jornada en el Batey Palo Blanco" data-alt-en="Dexter handing out a bag of supplies from a cardboard box during the outreach in Batey Palo Blanco" loading="lazy" />
+            <span class="gallery-cap"><b data-i18n="post1Title"></b><span data-i18n="gal1Meta"></span><span class="gallery-open" data-i18n="galleryOpen"></span></span>
+          </a>
+        </figure>
+        <figure class="gallery-item">
+          <a href="https://www.instagram.com/p/DcWmZQlkRNV/" target="_blank" rel="noopener">
+            <img src="assets/foto-carrusel-palo-blanco.jpg" alt="Casa del Batey Palo Blanco, con el nombre del batey escrito sobre el cielo en la foto" data-alt-es="Casa del Batey Palo Blanco, con el nombre del batey escrito sobre el cielo en la foto" data-alt-en="A home in Batey Palo Blanco, with the batey name written across the sky in the photo" loading="lazy" />
+            <span class="gallery-cap"><b data-i18n="post2Title"></b><span data-i18n="gal2Meta"></span><span class="gallery-open" data-i18n="galleryOpen"></span></span>
+          </a>
+        </figure>
+        <figure class="gallery-item">
+          <a href="https://www.instagram.com/reel/DcJXtWLR1PA/" target="_blank" rel="noopener">
+            <img src="assets/foto-convocatoria.jpg" alt="Casas verdes del batey con una silla azul en el patio de tierra" data-alt-es="Casas verdes del batey con una silla azul en el patio de tierra" data-alt-en="Green houses in the batey with a blue chair in the dirt yard" loading="lazy" />
+            <span class="gallery-cap"><b data-i18n="post3Title"></b><span data-i18n="gal3Meta"></span><span class="gallery-open" data-i18n="galleryOpen"></span></span>
+          </a>
+        </figure>
+        <figure class="gallery-item">
+          <a href="https://www.instagram.com/reel/DcEjUEBJ2jh/" target="_blank" rel="noopener">
+            <img src="assets/foto-palo-bonito.jpg" alt="Casa amarilla en el Batey Palo Bonito con ropa tendida afuera" data-alt-es="Casa amarilla en el Batey Palo Bonito con ropa tendida afuera" data-alt-en="A yellow house in Batey Palo Bonito with laundry hanging outside" loading="lazy" />
+            <span class="gallery-cap"><b data-i18n="post4Title"></b><span data-i18n="gal4Meta"></span><span class="gallery-open" data-i18n="galleryOpen"></span></span>
+          </a>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- What we will do next -->
+  <section aria-labelledby="next-h">
+    <div class="wrap">
+      <h2 id="next-h" data-i18n="bringTitle"></h2>
+      <p class="section-lede" data-i18n="bringLede"></p>
+      <div class="bring">
+        <div class="bring-row">
+          <div class="bring-num" aria-hidden="true">1</div>
+          <div>
+            <h3 data-i18n="bring1T"></h3>
+            <p data-i18n="bring1P"></p>
+          </div>
+        </div>
+        <div class="bring-row">
+          <div class="bring-num" aria-hidden="true">2</div>
+          <div>
+            <h3 data-i18n="bring2T"></h3>
+            <p data-i18n="bring2P"></p>
+          </div>
+        </div>
+        <div class="bring-row">
+          <div class="bring-num" aria-hidden="true">3</div>
+          <div>
+            <h3 data-i18n="bring3T"></h3>
+            <p data-i18n="bring3P"></p>
+          </div>
+        </div>
+      </div>
+      <div class="next-note">
+        <p data-i18n="nextNote"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Goals + price comparison -->
+  <section id="meta" class="band" aria-labelledby="goal-h">
+    <div class="wrap">
+      <h2 id="goal-h" data-i18n="goalTitle"></h2>
+      <p class="section-lede" data-i18n="goalLede"></p>
+      <div class="goal-card">
+        <div class="goal-banner" data-i18n="goalBanner"></div>
+        <div class="goal-figures">
+          <div class="figure">
+            <b>US$500</b>
+            <span data-i18n="figFirst"></span>
+          </div>
+          <div class="figure olive">
+            <b>US$2,000</b>
+            <span data-i18n="figBig"></span>
+          </div>
+        </div>
+        <div class="bar" role="img" data-i18n-aria="barAria">
+          <div class="bar-first"></div>
+          <div class="bar-rest"></div>
+        </div>
+        <div class="bar-marks" aria-hidden="true">
+          <span class="m0">$0</span>
+          <span class="m500">$500<small data-i18n="markFirst"></small></span>
+          <span class="m2000">$2,000<small data-i18n="markBig"></small></span>
+        </div>
+        <p class="goal-note" data-i18n="goalNote"></p>
+        <ul class="uses">
+          <li data-i18n="use1"></li>
+          <li data-i18n="use2"></li>
+          <li data-i18n="use3"></li>
+          <li data-i18n="use4"></li>
+          <li data-i18n="use5"></li>
+        </ul>
+
+        <div class="prices">
+          <h3 data-i18n="pricesTitle"></h3>
+          <p class="prices-lede" data-i18n="pricesLede"></p>
+          <div class="store-grid">
+            <div class="store-card">
+              <span class="store-name" data-i18n="priceLow"></span>
+              <span class="store-price">≈ RD$1,530</span>
+              <span class="store-what" data-i18n="storeWhat"></span>
+            </div>
+            <div class="store-card">
+              <span class="store-name" data-i18n="priceMid"></span>
+              <span class="store-price">≈ RD$1,580</span>
+              <span class="store-what" data-i18n="storeWhat"></span>
+            </div>
+            <div class="store-card">
+              <span class="store-name" data-i18n="priceHigh"></span>
+              <span class="store-price">≈ RD$1,630</span>
+              <span class="store-what" data-i18n="storeWhat"></span>
+            </div>
+          </div>
+          <ul class="price-list">
+            <li>
+              <span class="item"><span data-i18n="itemRice"></span><small data-i18n="itemRiceStore"></small></span>
+              <span class="price">≈ RD$339</span>
+            </li>
+            <li>
+              <span class="item"><span data-i18n="itemEggs"></span><small data-i18n="itemEggsStore"></small></span>
+              <span class="price">≈ RD$209</span>
+            </li>
+            <li>
+              <span class="item"><span data-i18n="itemBeans"></span><small data-i18n="itemBeansStore"></small></span>
+              <span class="price">≈ RD$50</span>
+            </li>
+            <li>
+              <span class="item"><span data-i18n="itemSpaghetti"></span><small data-i18n="itemSpaghettiStore"></small></span>
+              <span class="price">≈ RD$29</span>
+            </li>
+          </ul>
+          <p class="prices-source" data-i18n="pricesSource"></p>
+          <div class="prices-reach">
+            <p data-i18n="pricesReach"></p>
+          </div>
+        </div>
+
+        <div class="amounts">
+          <h3 data-i18n="amountTitle"></h3>
+          <p data-i18n="amountLede"></p>
+          <div class="chips" role="group" data-i18n-aria="amountGroupAria">
+            <button type="button" class="chip" data-amount="10" aria-pressed="false">US$10</button>
+            <button type="button" class="chip" data-amount="25" aria-pressed="false">US$25</button>
+            <button type="button" class="chip" data-amount="33" aria-pressed="true">US$33</button>
+            <button type="button" class="chip" data-amount="50" aria-pressed="false">US$50</button>
+            <button type="button" class="chip" data-amount="100" aria-pressed="false">US$100</button>
+          </div>
+          <p class="amount-result" id="amount-result" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Transparency: proof of every delivery -->
+  <section aria-labelledby="proof-h">
+    <div class="wrap">
+      <h2 id="proof-h" data-i18n="proofTitle"></h2>
+      <p class="section-lede" data-i18n="proofLede"></p>
+      <div class="proof-grid">
+        <div class="proof-ig">
+          <b data-i18n="proofIgT"></b>
+          <p data-i18n="proofIgP"></p>
+          <a href="https://www.instagram.com/dextermusicrd2/" target="_blank" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.15" fill="currentColor" stroke="none"/></svg>
+            @dextermusicrd2
+          </a>
+        </div>
+        <div class="proof-slot">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          <b data-i18n="slot1T"></b>
+          <p data-i18n="slot1P"></p>
+        </div>
+        <div class="proof-slot">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+          <b data-i18n="slot2T"></b>
+          <p data-i18n="slot2P"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How to join -->
+  <section class="band-terra" aria-labelledby="give-h">
+    <div class="wrap">
+      <h2 id="give-h" data-i18n="giveTitle"></h2>
+      <p class="section-lede" data-i18n="giveLede"></p>
+      <div class="steps">
+        <div class="step">
+          <h3 data-i18n="step1T"></h3>
+          <p data-i18n="step1P"></p>
+        </div>
+        <div class="step">
+          <h3 data-i18n="step2T"></h3>
+          <p data-i18n="step2P"></p>
+        </div>
+        <div class="step">
+          <h3 data-i18n="step3T"></h3>
+          <p data-i18n="step3P"></p>
+        </div>
+      </div>
+      <div class="contact-box">
+        <h3 data-i18n="contactTitle"></h3>
+        <p data-i18n="contactP"></p>
+        <div class="contact-links">
+          <a class="btn btn-primary" href="mailto:panyvida.contacto@gmail.com">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            panyvida.contacto@gmail.com
+          </a>
+          <a class="btn btn-ghost" href="https://www.instagram.com/dextermusicrd2/" target="_blank" rel="noopener">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.15" fill="currentColor" stroke="none"/></svg>
+            Instagram · @dextermusicrd2
+          </a>
+        </div>
+      </div>
+      <div class="give-cta">
+        <a class="btn btn-primary" href="https://ko-fi.com/panyvida" target="_blank" rel="noopener">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span data-i18n="ctaGive2"></span>
+        </a>
+        <a class="btn btn-ghost" href="mailto:panyvida.contacto@gmail.com">
+          <span data-i18n="ctaSend2"></span>
+        </a>
+        <a class="btn btn-ghost" href="https://www.instagram.com/dextermusicrd2/" target="_blank" rel="noopener">
+          <span data-i18n="ctaVolunteer2"></span>
+        </a>
+      </div>
+      <p class="transparency" data-i18n="transparency"></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="assets/marca-pan-y-vida.webp" alt="" />
+    <p class="verse" data-i18n="verse"></p>
+    <p><span data-i18n="footerLine"></span><br />
+    <a href="mailto:panyvida.contacto@gmail.com">panyvida.contacto@gmail.com</a> ·
+    <a href="https://www.instagram.com/dextermusicrd2/" target="_blank" rel="noopener">Instagram · @dextermusicrd2</a></p>
+  </div>
+</footer>
+
+<script>
+var STRINGS = {
+  es: {
+    heroTitle: 'Únete y ayúdanos a <span class="terra">bendecir vidas</span>',
+    heroLede: '<b>Pan y Vida</b> lleva alimentos, medicamentos y esperanza a quienes más lo necesitan en República Dominicana: niños y familias de los bateyes, y también a toda persona necesitada que podamos alcanzar más allá de ellos. Servimos con el amor y el agrado del Señor.',
+    verse: '«Yo soy el pan de vida» — Juan 6:35',
+    ctaGive: 'Quiero aportar',
+    ctaVolunteer: 'Quiero ir en persona',
+    ctaSend: 'Quiero enviar ayuda',
+    heroContact: 'Contáctanos:',
+    heroNote: '<b>Dios sembró esta obra en mi corazón.</b> Durante mucho tiempo dudé y no sabía por dónde comenzar; sin embargo, me armé de valor y empecé a pedir apoyo en mi ciudad. Es la <b>primera vez que lo hacemos de esta manera</b>, con una meta de <b>US$500</b>: <b>aunque no puedas estar presente, tu aporte sí llegará</b> — y si superamos la meta, podremos bendecir a aún más familias.',
+    reelTitle: 'Lo que hemos hecho',
+    reelLede: 'Míralo con tus propios ojos: estas publicaciones muestran la ayuda real que ya hemos llevado en persona a los niños y las familias. Toca la portada de cada publicación para ver el video o las fotos aquí mismo. Así se vive Pan y Vida en acción.',
+    badgeVideo: 'Video',
+    badgePhotos: 'Fotos',
+    tapWatch: 'Toca la portada para ver el video',
+    tapPhotos: 'Toca la portada para ver las fotos',
+    galleryTitle: 'Fotos y videos de la repartición',
+    galleryLede: 'Estas son fotografías reales de las publicaciones de la jornada: el momento de la entrega y los hogares de las familias que visitamos. <b>Toca una foto</b> para ver la publicación completa en Instagram.',
+    galleryOpen: 'Ver en Instagram →',
+    gal1Meta: '22 de agosto de 2026 · Batey Palo Blanco',
+    gal2Meta: '22 de agosto de 2026 · Batey Palo Blanco',
+    gal3Meta: '17 de agosto de 2026 · La Romana',
+    gal4Meta: '15 de agosto de 2026 · Batey Palo Bonito',
+    reelWatch: 'Ver en Instagram',
+    post1Date: 'Jornada: 22 de agosto de 2026 · Publicado el 23 de agosto · Batey Palo Blanco, La Romana',
+    post1Title: 'Entrega de ropa, comida y kits de higiene',
+    post1Desc: 'Video de la jornada en el Batey Palo Blanco: donaciones de ropa, alimentos y artículos de higiene entregadas a niños y familias, con agradecimiento a quienes aportaron.',
+    post2Date: '22 de agosto de 2026 · Batey Palo Blanco',
+    post2Title: 'La jornada en fotos y videos',
+    post2Desc: 'Carrusel de la misma jornada: la llegada de los voluntarios, la entrega de ropa a las familias y el encuentro con la comunidad entre los cañaverales.',
+    post3Date: '17 de agosto de 2026 · La Romana',
+    post3Title: 'La convocatoria que dio inicio a la jornada',
+    post3Desc: 'Video donde se anunció la iniciativa y se invitó a sumarse con alimentos no perecederos, artículos de higiene, aportes económicos, vehículos para el transporte y voluntariado presencial, con punto de reunión en el bulevar de La Romana, frente al Hogar del Niño.',
+    post4Date: '15 de agosto de 2026 · Batey Palo Bonito',
+    post4Title: 'La visita previa y el anuncio de la jornada',
+    post4Desc: 'Video grabado en el batey antes de la entrega: se anunció la distribución de ropa y alimentos para el sábado 22 de agosto a las 10 de la mañana, se pidió ayuda con ropa en buenas condiciones, enlatados y arroz, y la señora Nina contó que muchos adultos mayores tienen dificultad para conseguir comida.',
+    aboutTitle: '¿Qué es Pan y Vida?',
+    about1: 'Pan y Vida es un proyecto social dedicado a llevar <b>alimentos, medicamentos y ayuda directa</b> a niños y familias de los bateyes de República Dominicana. Nuestra misión no se limita a los bateyes: donde haya una persona necesitada a nuestro alcance, allí deseamos llegar con una mano extendida.',
+    about2: 'Esta obra no la hice solo: <b>Dios la sembró en mi corazón</b>. Al principio dudé mucho; no sabía cómo dar el primer paso. Pero me armé de valor, comencé a organizarlo todo con dedicación y empecé a pedir apoyo a personas de mi ciudad. El día de la repartición conté con la ayuda invaluable de mi familia, de dos amigos y de dos personas más que condujeron el camión y nos ayudaron a entregar cada cosa a las familias.',
+    about3: 'Reuní <b>ropa en buenas condiciones de mi propio clóset</b>; otras personas también donaron prendas en buen estado, y <b>un amigo desde Estados Unidos envió una caja con alimentos</b>. Así, sumando voluntades, pudimos llevar bendición a aquellas familias.',
+    about4: 'Servimos <b>con el amor y el agrado del Señor</b>, con el deseo sincero de bendecir a quienes más lo necesitan, y anhelamos poder hacer mucho más. Nuestra meta es de <b>US$500</b>: es la <b>primera vez que lo hacemos de esta manera</b> y nos encantaría contar con tu aporte. Si la meta se supera, recibiremos con profunda gratitud todo apoyo adicional para bendecir a más personas y a más familias.',
+    about5: 'Por eso te extendemos esta invitación: <b>con la ayuda de cada uno de ustedes</b>, podremos reunir más aportes y llegar a más hogares. Puedes sumarte de tres maneras:',
+    imagine: 'Imagina lo que podríamos lograr si fuéramos muchas más personas aportando, sirviendo y llevando esperanza y recursos a los bateyes.',
+    joinGiveT: 'Aporta desde donde estés',
+    joinGiveP: 'Tu aporte financiero, aun a la distancia, se convierte en packs de comida, medicamentos y artículos esenciales que entregamos personalmente a cada familia. Después de cada entrega, publicaremos aquí las fotos y los videos, para que puedas ver con tus propios ojos el fruto de tu generosidad.',
+    joinSendT: 'Envía lo que puedas aportar',
+    joinSendP: 'Recibimos con gratitud todo tipo de aporte: juguetes, alimentos, medicamentos, ropa y cualquier artículo útil que desees donar. Si no te es posible aportar económicamente, envíanos aquello que puedas compartir y nosotros lo haremos llegar a las familias. Escríbenos por correo o por Instagram y coordinaremos contigo la mejor forma de hacerlo llegar.',
+    joinComeT: 'Ven a apoyar en persona',
+    joinComeP: 'Será un honor contar contigo y con tu grupo o ministerio. Recibimos con los brazos abiertos a <b>hospitales, fundaciones, escuelas, atletas, academias, universidades, entidades y personas</b> que deseen sumarse a esta obra de amor.',
+    joinComeClose: 'Ven a sumarte, para que juntos podamos bendecir. Tu tiempo y tus manos también son una bendición.',
+    needsTitle: 'Estamos abiertos a cualquier tipo de aporte',
+    needsLede: 'Al igual que otras fundaciones, recibimos donaciones de todo tipo, y estamos abiertos a cualquier aporte que nazca de tu corazón. A continuación encontrarás algunas de las necesidades más frecuentes de las familias; la lista permanece abierta y la iremos ampliando conforme surjan nuevas necesidades.',
+    needsOpen: 'Juguetes, alimentos, medicamentos, ropa… todo aquello que sientas en tu corazón donar será recibido con gratitud.',
+    need13: 'Arroz',
+    need14: 'Habichuelas',
+    need20: 'MannaPack',
+    need15: 'Aceite',
+    need21: 'Harina',
+    need16: 'Espaguetis',
+    need18: 'Huevos',
+    need11: 'Juguetes para los niños',
+    need12: 'Comida en general',
+    need1: 'Enlatados, como sardinas',
+    need2: 'Maicena (se usa mucho en los bateyes)',
+    need3: 'Fideos',
+    need4: 'Sopitas',
+    need5: 'Medicamentos',
+    need6: 'Ropa en buenas condiciones',
+    need7: 'Cepillos de dientes',
+    need8: 'Jabón',
+    need9: 'Toallas sanitarias',
+    need10: 'Lo que sea: cualquier cosa útil que puedas aportar',
+    needsNote: '<b>¿Tienes algo de esto, o algo más que creas que puede ayudar?</b> Escríbenos a',
+    needsNoteOr: 'o por Instagram a',
+    bringTitle: 'Lo que vamos a hacer',
+    bringLede: 'En cada visita preparamos la ayuda pensando en las necesidades más apremiantes de cada familia:',
+    bring1T: 'Packs de comida',
+    bring1P: 'Alimentos y enlatados para que una familia tenga comida en su mesa durante varios días.',
+    bring2T: 'Medicamentos',
+    bring2P: 'Medicamentos básicos para niños y adultos que no cuentan con los recursos para adquirirlos.',
+    bring3T: 'Ropa y cosas necesarias',
+    bring3P: 'Ropa y artículos esenciales para los niños y sus familias, según lo que más necesiten.',
+    nextNote: '<b>Nuestra próxima entrega:</b> al alcanzar la meta de <b>US$500</b>, saldremos a bendecir a todas las personas que podamos alcanzar con esa cantidad —unas <b>15 familias</b>, cada una con su pack de comida— y compartiremos aquí las fotos y los videos de la jornada.',
+    miniGoal: 'Nuestra meta para nuestra próxima misión: <b>US$500</b>',
+    miniGoalNote: 'Unos 15 packs de comida para unas 15 familias, camino a la meta grande de US$2,000',
+    goalTitle: 'Nuestras metas',
+    goalLede: 'Es la primera vez que lo hacemos de esta manera: comenzamos con una meta de US$500 y seguiremos creciendo hacia una ayuda más amplia y constante. Esto es, aproximadamente, lo que cuesta bendecir a una familia, con precios estimados como referencia:',
+    goalBanner: 'Al llegar a US$500 (≈ RD$30,250) bendeciremos a unas 15 familias con su pack de comida — y si superamos la meta, a más familias todavía',
+    figFirst: 'Primera meta, primera vez de esta manera: unos 15 packs de comida',
+    figBig: 'Meta grande: entregas más amplias y seguidas',
+    barAria: 'Barra de la meta: primera meta de 500 dólares dentro de una meta grande de 2,000 dólares',
+    markFirst: 'primera entrega',
+    markBig: 'meta grande',
+    goalNote: 'La meta de <b>US$500 (unos RD$30,250)</b> cubre unos <b>15 packs de comida</b> y el transporte para llevarlos. Es la primera vez que pedimos aportes de esta manera; <b>si la meta se supera, recibimos más con gratitud</b> para bendecir a más personas y más familias, y seguimos hacia los <b>US$2,000</b> para ampliar las entregas.',
+    use1: 'Packs de comida y enlatados',
+    use2: 'Medicamentos',
+    use3: 'Ropa y cosas necesarias',
+    use4: 'Combustible',
+    use5: 'Alquiler del vehículo',
+    pricesTitle: 'Precios estimados (estimación): esto cuesta un pack',
+    pricesLede: 'Para que veas con tus propios ojos en qué se convierte tu aporte: una <b>canasta esencial de 14 productos</b> cuesta más o menos esto. <b>Todos los precios de las comidas y de los enlatados son una estimación — precios estimados, no exactos</b>: los productos y sus precios pueden variar dependiendo de la fecha.',
+    storeWhat: 'canasta esencial de 14 productos · precio estimado',
+    priceLow: 'Referencia baja',
+    priceMid: 'Referencia intermedia',
+    priceHigh: 'Referencia alta',
+    itemRice: 'Arroz, funda de 10 lb',
+    itemRiceStore: 'precio estimado',
+    itemEggs: 'Huevos, cartón de 30 unidades',
+    itemEggsStore: 'precio estimado',
+    itemBeans: 'Habichuela roja, lata',
+    itemBeansStore: 'precio estimado',
+    itemSpaghetti: 'Espaguetis',
+    itemSpaghettiStore: 'precio estimado',
+    pricesSource: '<b>Nota — estimación:</b> todos los precios de esta sección, incluidos los de las comidas y los enlatados, son <b>precios estimados (una estimación)</b>, no son así tal cual; los productos y los precios pueden variar dependiendo de la fecha. De igual manera, las comisiones y las tasas de cambio del dólar o de cualquier otra moneda con la que entiendas que puedes hacer tu aporte también pueden variar, por lo que el monto final recibido puede variar.',
+    pricesReach: 'Con un pack esencial de unos <b>RD$1,530 a RD$1,630</b>, la meta de <b>US$500 (≈ RD$30,250)</b> alcanza para unos <b>15 packs — 15 familias bendecidas</b> — dejando una parte para el transporte. Cada aporte, grande o pequeño, acerca esa entrega; y todo lo que pase de la meta se convierte en más familias bendecidas.',
+    amountTitle: '¿Cuánto ayuda tu aporte?',
+    amountLede: 'Toca un monto para ver su impacto aproximado. Contando el transporte, cada familia de la primera entrega sale en unos US$33 de la meta.',
+    amountGroupAria: 'Elegir un monto de aporte',
+    amountPart: 'Con <b>US${amt}</b> ayudas a completar un pack de comida para una familia.',
+    amountOne: 'Con <b>US${amt}</b> cubres aproximadamente <b>1 pack de comida</b> completo para una familia.',
+    amountMany: 'Con <b>US${amt}</b> cubres aproximadamente <b>{packs} packs de comida</b> para {packs} familias.',
+    proofTitle: 'Transparencia: verás qué se hizo con tu aporte',
+    proofLede: 'Cada vez que recibamos aportes y realicemos una entrega, <b>publicaremos las fotos y los videos en esta página</b>, para que puedas ver con tus propios ojos qué se hizo con cada aportación. Aquí quedará el registro de cada entrega:',
+    proofIgT: 'Ya hemos ido a ayudar — mira los videos',
+    proofIgP: 'En el Instagram de Dexter encontrarás los videos de las entregas ya realizadas, como los que ves más arriba.',
+    slot1T: 'Fotos de la próxima entrega',
+    slot1P: 'Aquí se publicarán las fotos de los packs entregados a cada familia con las donaciones.',
+    slot2T: 'Video de la próxima entrega',
+    slot2P: 'Aquí se publicará el video de la visita, para que veas la entrega con tus propios ojos.',
+    giveTitle: 'Cómo unirte',
+    giveLede: 'Puedes ayudarnos con un aporte financiero, enviándonos juguetes, alimentos, medicamentos, ropa o cualquier artículo que sientas en tu corazón donar, o viniendo en persona con tu grupo. Todo se coordina directamente con nosotros por correo o por Instagram. Es muy sencillo:',
+    step1T: 'Escríbenos',
+    step1P: 'Escríbenos a panyvida.contacto@gmail.com o envíanos un mensaje directo a @dextermusicrd2 en Instagram, y cuéntanos cómo deseas ayudar: aportar, enviar juguetes, alimentos o cualquier otro artículo, o venir en persona con tu grupo, ministerio, hospital, escuela, academia, universidad u otra entidad.',
+    step2T: 'Coordinamos contigo',
+    step2P: 'Te responderemos con la forma de enviar tu aporte o los artículos que desees donar. Y si vienes con tu grupo, coordinaremos con anticipación la fecha y la duración de tu visita, para poder gestionar el lugar de alojamiento.',
+    contactTitle: 'Contáctanos',
+    contactP: 'Si deseas aportar, enviar juguetes, alimentos o cualquier artículo que sientas en tu corazón donar, o venir en persona con tu grupo a apoyar esta obra, escríbenos por correo o por Instagram:',
+    step3T: 'Ves tu aporte en acción',
+    step3P: 'Al realizarse la entrega, publicaremos las fotos y el video en esta página y en Instagram, para que puedas ver el fruto de tu aportación.',
+    ctaGive2: 'Aportar en Ko-fi',
+    ctaSend2: 'Enviar ayuda por correo',
+    ctaVolunteer2: 'Ir como voluntario',
+    transparency: 'Transparencia: Pan y Vida es un proyecto social en crecimiento, en camino a convertirse en fundación; aún no es una fundación registrada. Los aportes se coordinan con el organizador, Dexter, y cada entrega se documenta con fotos y videos en esta página.',
+    footerLine: 'Pan y Vida · Llevando bendición a quienes más lo necesitan en República Dominicana'
+  },
+  en: {
+    heroTitle: 'Join us and help us <span class="terra">bless lives</span>',
+    heroLede: '<b>Pan y Vida</b> brings food, medicine and hope to those who need it most in the Dominican Republic: children and families in the bateyes, and every person in need we can reach beyond them as well. We serve with the love and favor of the Lord.',
+    verse: '\u201CI am the bread of life\u201D — John 6:35',
+    ctaGive: 'I want to give',
+    ctaVolunteer: 'I want to come in person',
+    ctaSend: 'I want to send help',
+    heroContact: 'Contact us:',
+    heroNote: '<b>God planted this work in my heart.</b> For a long time I doubted and did not know where to begin; yet I gathered my courage and started asking for support in my city. This is the <b>first time we are doing it this way</b>, with a goal of <b>US$500</b>: <b>even if you cannot be here in person, your gift will reach them</b> — and if we pass the goal, we will be able to bless even more families.',
+    reelTitle: 'What we have done',
+    reelLede: 'See it with your own eyes: these posts show the real help we have already brought in person to children and families. Tap the cover of each post to watch the video or see the photos right here. This is Pan y Vida in action.',
+    badgeVideo: 'Video',
+    badgePhotos: 'Photos',
+    tapWatch: 'Tap the cover to watch the video',
+    tapPhotos: 'Tap the cover to see the photos',
+    galleryTitle: 'Photos and videos from the outreach',
+    galleryLede: 'These are real photographs from the outreach posts: the moment the help was handed out, and the homes of the families we visited. <b>Tap a photo</b> to see the full post on Instagram.',
+    galleryOpen: 'See on Instagram →',
+    gal1Meta: 'August 22, 2026 · Batey Palo Blanco',
+    gal2Meta: 'August 22, 2026 · Batey Palo Blanco',
+    gal3Meta: 'August 17, 2026 · La Romana',
+    gal4Meta: 'August 15, 2026 · Batey Palo Bonito',
+    reelWatch: 'Watch on Instagram',
+    post1Date: 'Outreach: August 22, 2026 · Posted August 23 · Batey Palo Blanco, La Romana',
+    post1Title: 'Clothing, food and hygiene kits delivered',
+    post1Desc: 'Video of the outreach day in Batey Palo Blanco: donated clothing, food and hygiene items handed to children and families, with thanks to everyone who gave.',
+    post2Date: 'August 22, 2026 · Batey Palo Blanco',
+    post2Title: 'The outreach day in photos and videos',
+    post2Desc: 'Carousel from the same day: the volunteers arriving, clothing handed out to families, and time with the community among the sugarcane fields.',
+    post3Date: 'August 17, 2026 · La Romana',
+    post3Title: 'The call that started the outreach',
+    post3Desc: 'Video announcing the initiative and inviting people to join in with non-perishable food, hygiene items, financial gifts, vehicles for transport and in-person volunteering, meeting on the La Romana boulevard in front of Hogar del Niño.',
+    post4Date: 'August 15, 2026 · Batey Palo Bonito',
+    post4Title: 'The advance visit and outreach announcement',
+    post4Desc: 'Video recorded in the batey before the delivery: it announced the clothing and food distribution for Saturday, August 22 at 10 a.m., asked for help with clothing in good condition, canned goods and rice, and Señora Nina shared that many older residents struggle to get food.',
+    aboutTitle: 'What is Pan y Vida?',
+    about1: 'Pan y Vida is a social project devoted to bringing <b>food, medicine and direct help</b> to children and families in the bateyes of the Dominican Republic. Our mission is not limited to the bateyes: wherever there is a person in need within our reach, that is where we want to go, with an outstretched hand.',
+    about2: 'I did not do this work alone: <b>God planted it in my heart</b>. At first I doubted a great deal; I did not know how to take the first step. But I gathered my courage, began organizing everything with dedication, and started asking people in my city for support. On the day of the distribution, I had the invaluable help of my family, two friends, and two more people who drove the truck and helped us deliver everything to the families.',
+    about3: 'I gathered <b>clothing in good condition from my own closet</b>; other people donated clothing in good condition as well, and <b>a friend in the United States sent a box of food</b>. Together, joining our efforts, we were able to bring blessing to those families.',
+    about4: 'We serve <b>with the love and favor of the Lord</b>, with a sincere desire to bless those who need it most, and we long to be able to do much more. Our goal is <b>US$500</b>: this is the <b>first time we are doing it this way</b>, and we would love to have your support. If we pass the goal, we will receive every additional gift with deep gratitude, so we can bless more people and more families.',
+    about5: 'That is why we extend this invitation to you: <b>with the help of each one of you</b>, we can gather more support and reach more homes. You can join us in three ways:',
+    imagine: 'Imagine what we could accomplish if many more of us were giving, serving, and bringing hope and resources to the bateyes.',
+    joinGiveT: 'Give from wherever you are',
+    joinGiveP: 'Your financial gift, even from afar, becomes food packs, medicine and essential items that we deliver personally to each family. After every delivery, we will post the photos and videos here, so you can see with your own eyes the fruit of your generosity.',
+    joinSendT: 'Send whatever you can contribute',
+    joinSendP: 'We gratefully welcome every kind of gift: toys, food, medicine, clothing, and any useful item you wish to donate. If giving financially is not possible for you, send us whatever you are able to share and we will make sure it reaches the families. Write to us by email or on Instagram, and we will coordinate with you the best way to get it to us.',
+    joinComeT: 'Come and help in person',
+    joinComeP: 'It will be an honor to count on you and on your group or ministry. We welcome with open arms <b>hospitals, foundations, schools, athletes, academies, universities, organizations and individuals</b> who wish to join this work of love.',
+    joinComeClose: 'Come and join us, so that together we can bless others. Your time and your hands are also a blessing.',
+    needsTitle: 'We are open to any kind of gift',
+    needsLede: 'Like other foundations, we receive donations of all kinds, and we are open to any gift that comes from your heart. Below you will find some of the families’ most frequent needs; the list remains open, and we will keep adding to it as new needs arise.',
+    needsOpen: 'Toys, food, medicine, clothing… whatever you feel in your heart to give will be received with gratitude.',
+    need13: 'Rice',
+    need14: 'Beans',
+    need20: 'MannaPack',
+    need15: 'Cooking oil',
+    need21: 'Flour',
+    need16: 'Spaghetti',
+    need18: 'Eggs',
+    need11: 'Toys for the children',
+    need12: 'Food in general',
+    need1: 'Canned food, like sardines',
+    need2: 'Maicena / cornstarch (used a lot in the bateyes)',
+    need3: 'Noodles',
+    need4: 'Soup packets (sopitas)',
+    need5: 'Medicine',
+    need6: 'Clothing in good condition',
+    need7: 'Toothbrushes',
+    need8: 'Soap',
+    need9: 'Sanitary pads',
+    need10: 'Anything at all: whatever useful thing you can contribute',
+    needsNote: '<b>Do you have any of this, or something else you think could help?</b> Write to us at',
+    needsNoteOr: 'or on Instagram at',
+    bringTitle: 'What we will do next',
+    bringLede: 'For each visit, we prepare the help with each family’s most pressing needs in mind:',
+    bring1T: 'Food packs',
+    bring1P: 'Groceries and canned goods so a family has food on the table for several days.',
+    bring2T: 'Medicine',
+    bring2P: 'Basic medicines for children and adults who do not have the resources to buy them.',
+    bring3T: 'Clothing and essentials',
+    bring3P: 'Clothing and essential items for children and their families, based on what they need most.',
+    nextNote: '<b>Our next delivery:</b> when we reach the <b>US$500</b> goal, we will go out and bless everyone we can reach with that amount — about <b>15 families</b>, each with a food pack — and we will share the photos and videos of the day here.',
+    miniGoal: 'Our goal for our next mission: <b>US$500</b>',
+    miniGoalNote: 'About 15 food packs for about 15 families, on the way to the big US$2,000 goal',
+    goalTitle: 'Our goals',
+    goalLede: 'This is the first time we are doing it this way: we begin with a US$500 goal and will keep growing toward broader, ongoing help. This is approximately what it costs to bless one family, using estimated prices for reference:',
+    goalBanner: 'When we reach US$500 (≈ RD$30,250) we will bless about 15 families with a food pack each — and if we pass the goal, even more families',
+    figFirst: 'First goal, first time doing it this way: about 15 food packs',
+    figBig: 'Big goal: larger, more frequent deliveries',
+    barAria: 'Goal bar: a first goal of 500 dollars within a big goal of 2,000 dollars',
+    markFirst: 'first delivery',
+    markBig: 'big goal',
+    goalNote: 'The <b>US$500 goal (about RD$30,250)</b> covers about <b>15 food packs</b> plus the transport to deliver them. This is the first time we are asking for support this way; <b>if we pass the goal, we gratefully receive more</b> to bless more people and more families, as we keep going toward <b>US$2,000</b> to expand the deliveries.',
+    use1: 'Food packs and canned goods',
+    use2: 'Medicine',
+    use3: 'Clothing and essentials',
+    use4: 'Fuel',
+    use5: 'Vehicle rental',
+    pricesTitle: 'Estimated prices (estimate): what one pack costs',
+    pricesLede: 'So you can see with your own eyes what your gift becomes: an <b>essential basket of 14 products</b> costs about this much. <b>All the food and canned-goods prices are an estimate — estimated prices, not exact figures</b>: products and prices may vary depending on the date.',
+    storeWhat: 'essential basket of 14 products · estimated price',
+    priceLow: 'Lower reference',
+    priceMid: 'Middle reference',
+    priceHigh: 'Higher reference',
+    itemRice: 'Rice, 10 lb bag',
+    itemRiceStore: 'estimated price',
+    itemEggs: 'Eggs, carton of 30',
+    itemEggsStore: 'estimated price',
+    itemBeans: 'Red beans, canned',
+    itemBeansStore: 'estimated price',
+    itemSpaghetti: 'Spaghetti',
+    itemSpaghettiStore: 'estimated price',
+    pricesSource: '<b>Note — estimate:</b> every price in this section, including the food and canned-goods prices, is an <b>estimated price (an estimate)</b>, not an exact figure; products and prices may vary depending on the date. Likewise, the fees and exchange rates for the US dollar or any other currency you choose to give in may also vary, so the final amount received may vary.',
+    pricesReach: 'With an essential pack at about <b>RD$1,530 to RD$1,630</b>, the <b>US$500 goal (≈ RD$30,250)</b> covers about <b>15 packs — 15 families blessed</b> — leaving part for transport. Every gift, large or small, brings that delivery closer; and everything beyond the goal becomes more families blessed.',
+    amountTitle: 'How much does your gift help?',
+    amountLede: 'Tap an amount to see its approximate impact. Including transport, each family in the first delivery comes to about US$33 of the goal.',
+    amountGroupAria: 'Choose a giving amount',
+    amountPart: 'With <b>US${amt}</b> you help complete a food pack for a family.',
+    amountOne: 'With <b>US${amt}</b> you cover approximately <b>1 full food pack</b> for a family.',
+    amountMany: 'With <b>US${amt}</b> you cover approximately <b>{packs} food packs</b> for {packs} families.',
+    proofTitle: 'Transparency: you will see what your gift did',
+    proofLede: 'Every time we receive gifts and make a delivery, <b>we will post the photos and videos on this page</b>, so you can see with your own eyes what was done with each contribution. The record of every delivery will live here:',
+    proofIgT: 'We have already been helping — watch the videos',
+    proofIgP: 'On Dexter’s Instagram you will find the videos of the deliveries already made, like the ones above.',
+    slot1T: 'Photos of the next delivery',
+    slot1P: 'Photos of the packs delivered to each family with the donations will be posted here.',
+    slot2T: 'Video of the next delivery',
+    slot2P: 'The video of the visit will be posted here, so you can see the delivery with your own eyes.',
+    giveTitle: 'How to join us',
+    giveLede: 'You can help with a financial gift, by sending us toys, food, medicine, clothing, or anything you feel in your heart to give, or by coming in person with your group. Everything is coordinated directly with us by email or on Instagram. It is very simple:',
+    step1T: 'Write to us',
+    step1P: 'Write to panyvida.contacto@gmail.com or send a direct message to @dextermusicrd2 on Instagram, and tell us how you would like to help: give, send toys, food or any other item, or come in person with your group, ministry, hospital, school, academy, university or other organization.',
+    step2T: 'We coordinate with you',
+    step2P: 'We will reply with how to send your gift or the items you wish to donate. And if you are coming with your group, we will coordinate the dates and length of your visit in advance, so we can arrange a place for you to stay.',
+    contactTitle: 'Contact us',
+    contactP: 'If you would like to give, send toys, food, or anything you feel in your heart to donate, or come in person with your group to support this work, write to us by email or on Instagram:',
+    step3T: 'See your gift in action',
+    step3P: 'When the delivery takes place, we will post the photos and video on this page and on Instagram, so you can see the fruit of your gift.',
+    ctaGive2: 'Give on Ko-fi',
+    ctaSend2: 'Send help by email',
+    ctaVolunteer2: 'Come as a volunteer',
+    transparency: 'Transparency: Pan y Vida is a growing social project on its way to becoming a foundation; it is not a registered foundation yet. Contributions are coordinated with the organizer, Dexter, and every delivery is documented with photos and videos on this page.',
+    footerLine: 'Pan y Vida · Bringing blessing to those who need it most in the Dominican Republic'
+  }
+};
+
+var lang = 'es';
+var selectedAmount = 33;
+
+function renderAmount() {
+  var s = STRINGS[lang];
+  var packs = Math.round(selectedAmount / (500 / 15));
+  var tpl = packs < 1 ? s.amountPart : (packs === 1 ? s.amountOne : s.amountMany);
+  document.getElementById('amount-result').innerHTML =
+    tpl.replace('{amt}', selectedAmount).replace(/\{packs\}/g, packs);
+}
+
+function setLang(next) {
+  lang = next;
+  document.documentElement.lang = next;
+  var s = STRINGS[next];
+  var nodes = document.querySelectorAll('[data-i18n]');
+  for (var i = 0; i < nodes.length; i++) {
+    var key = nodes[i].getAttribute('data-i18n');
+    if (s[key]) nodes[i].innerHTML = s[key];
+  }
+  var ariaNodes = document.querySelectorAll('[data-i18n-aria]');
+  for (var j = 0; j < ariaNodes.length; j++) {
+    var akey = ariaNodes[j].getAttribute('data-i18n-aria');
+    if (s[akey]) ariaNodes[j].setAttribute('aria-label', s[akey]);
+  }
+  var altImgs = document.querySelectorAll('img[data-alt-es]');
+  for (var a = 0; a < altImgs.length; a++) {
+    altImgs[a].alt = altImgs[a].getAttribute(next === 'en' ? 'data-alt-en' : 'data-alt-es');
+  }
+  document.getElementById('lang-es').setAttribute('aria-pressed', next === 'es' ? 'true' : 'false');
+  document.getElementById('lang-en').setAttribute('aria-pressed', next === 'en' ? 'true' : 'false');
+  renderAmount();
+}
+
+document.getElementById('lang-es').addEventListener('click', function () { setLang('es'); });
+document.getElementById('lang-en').addEventListener('click', function () { setLang('en'); });
+
+var coverBtns = document.querySelectorAll('.cover-btn');
+for (var b = 0; b < coverBtns.length; b++) {
+  coverBtns[b].addEventListener('click', function () {
+    var frame = this.parentNode;
+    var iframe = document.createElement('iframe');
+    iframe.src = this.getAttribute('data-embed');
+    iframe.title = 'Instagram — Pan y Vida';
+    iframe.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox');
+    iframe.setAttribute('referrerpolicy', 'no-referrer');
+    iframe.setAttribute('scrolling', 'no');
+    iframe.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture');
+    iframe.setAttribute('allowfullscreen', '');
+    frame.classList.add('playing');
+    frame.replaceChild(iframe, this);
+  });
+}
+
+var chips = document.querySelectorAll('.chip');
+for (var c = 0; c < chips.length; c++) {
+  chips[c].addEventListener('click', function () {
+    selectedAmount = parseInt(this.getAttribute('data-amount'), 10);
+    for (var k = 0; k < chips.length; k++) chips[k].setAttribute('aria-pressed', 'false');
+    this.setAttribute('aria-pressed', 'true');
+    renderAmount();
+  });
+}
+
+setLang('es');
+</script>
+</body>
+</html>
