@@ -254,12 +254,16 @@
   .figure.olive b{color:var(--olive-deep)}
   .figure span{display:block; margin-top:6px; color:var(--muted); font-weight:600; font-size:.95rem; max-width:16em}
   .bar{position:relative; height:26px; border-radius:999px; background:var(--track); overflow:hidden}
-  .bar-first{
-    position:absolute; inset:0 auto 0 0; width:25%;
-    background:repeating-linear-gradient(-45deg, var(--terra) 0 12px, var(--terra-deep) 12px 24px);
-    border-radius:999px 0 0 999px;
+  /* Progress: the track starts empty; the red fill grows with the amount raised.
+     To update it, change RAISED_USD in the script at the bottom of this file. */
+  .bar-fill{
+    position:absolute; inset:0 auto 0 0; width:0;
+    background:linear-gradient(90deg, var(--terra-deep), var(--terra));
+    border-radius:999px; transition:width .8s ease;
   }
-  .bar-rest{position:absolute; inset:0 0 0 25%; background:color-mix(in srgb, var(--olive) 34%, transparent)}
+  .bar-milestone{position:absolute; top:0; bottom:0; left:25%; width:2px; background:var(--olive-deep); opacity:.55}
+  .bar-raised{margin:0 0 10px; font-weight:800; color:var(--terra-deep); font-size:1rem}
+  .mini-goal-raised{display:block; margin-top:10px; font-weight:800; color:var(--terra-deep); font-size:.95rem}
   .bar-marks{position:relative; height:44px; margin-top:8px; font-weight:700; font-size:.92rem}
   .bar-marks span{position:absolute; transform:translateX(-50%); white-space:nowrap; text-align:center}
   .bar-marks .m0{left:0; transform:none; color:var(--muted)}
@@ -413,9 +417,10 @@
         <a class="mini-goal" href="#meta">
           <span class="mini-goal-text" data-i18n="miniGoal"></span>
           <span class="mini-goal-note" data-i18n="miniGoalNote"></span>
-          <span class="bar" role="img" data-i18n-aria="barAria">
-            <span class="bar-first"></span>
-            <span class="bar-rest"></span>
+          <span class="mini-goal-raised" data-raised-label></span>
+          <span class="bar" role="img">
+            <span class="bar-fill"></span>
+            <span class="bar-milestone"></span>
           </span>
           <span class="bar-marks" aria-hidden="true">
             <span class="m0">$0</span>
@@ -681,9 +686,10 @@
             <span data-i18n="figBig"></span>
           </div>
         </div>
-        <div class="bar" role="img" data-i18n-aria="barAria">
-          <div class="bar-first"></div>
-          <div class="bar-rest"></div>
+        <p class="bar-raised" data-raised-label></p>
+        <div class="bar" role="img">
+          <div class="bar-fill"></div>
+          <div class="bar-milestone"></div>
         </div>
         <div class="bar-marks" aria-hidden="true">
           <span class="m0">$0</span>
@@ -938,7 +944,8 @@ var STRINGS = {
     goalBanner: 'Al llegar a US$500 (≈ RD$30,250) bendeciremos a unas 15 familias con su pack de comida — y si superamos la meta, a más familias todavía',
     figFirst: 'Primera meta, primera vez de esta manera: unos 15 packs de comida',
     figBig: 'Meta grande: entregas más amplias y seguidas',
-    barAria: 'Barra de la meta: primera meta de 500 dólares dentro de una meta grande de 2,000 dólares',
+    barAria: 'Progreso de donaciones: {raised} dólares recaudados de la meta grande de 2,000 dólares; la primera meta es 500 dólares',
+    raisedLabel: 'Recaudado hasta ahora: US${raised} · la barra se llena en rojo con cada aporte',
     markFirst: 'primera entrega',
     markBig: 'meta grande',
     goalNote: 'La meta de <b>US$500 (unos RD$30,250)</b> cubre unos <b>15 packs de comida</b> y el transporte para llevarlos. Es la primera vez que pedimos aportes de esta manera; <b>si la meta se supera, recibimos más con gratitud</b> para bendecir a más personas y más familias, y seguimos hacia los <b>US$2,000</b> para ampliar las entregas.',
@@ -1082,7 +1089,8 @@ var STRINGS = {
     goalBanner: 'When we reach US$500 (≈ RD$30,250) we will bless about 15 families with a food pack each — and if we pass the goal, even more families',
     figFirst: 'First goal, first time doing it this way: about 15 food packs',
     figBig: 'Big goal: larger, more frequent deliveries',
-    barAria: 'Goal bar: a first goal of 500 dollars within a big goal of 2,000 dollars',
+    barAria: 'Donation progress: {raised} dollars raised toward the big 2,000-dollar goal; the first goal is 500 dollars',
+    raisedLabel: 'Raised so far: US${raised} · the bar fills in red with every gift',
     markFirst: 'first delivery',
     markBig: 'big goal',
     goalNote: 'The <b>US$500 goal (about RD$30,250)</b> covers about <b>15 food packs</b> plus the transport to deliver them. This is the first time we are asking for support this way; <b>if we pass the goal, we gratefully receive more</b> to bless more people and more families, as we keep going toward <b>US$2,000</b> to expand the deliveries.',
@@ -1142,6 +1150,29 @@ var STRINGS = {
 var lang = 'es';
 var selectedAmount = 33;
 
+/* === MONTO RECAUDADO ===
+   Cambia solo este número cuando entren aportes (en dólares) y la barra
+   se llenará en rojo en esa proporción de la meta grande de US$2,000.
+   La marca en la barra señala la primera meta de US$500. */
+var RAISED_USD = 0;
+var BIG_GOAL_USD = 2000;
+
+function renderProgress() {
+  var s = STRINGS[lang];
+  var pct = Math.max(0, Math.min(100, (RAISED_USD / BIG_GOAL_USD) * 100));
+  var fills = document.querySelectorAll('.bar-fill');
+  for (var i = 0; i < fills.length; i++) fills[i].style.width = pct + '%';
+  var raisedText = RAISED_USD.toLocaleString(lang === 'en' ? 'en-US' : 'es-DO');
+  var labels = document.querySelectorAll('[data-raised-label]');
+  for (var j = 0; j < labels.length; j++) {
+    labels[j].textContent = s.raisedLabel.replace('{raised}', raisedText);
+  }
+  var bars = document.querySelectorAll('.bar');
+  for (var k = 0; k < bars.length; k++) {
+    bars[k].setAttribute('aria-label', s.barAria.replace('{raised}', raisedText));
+  }
+}
+
 function renderAmount() {
   var s = STRINGS[lang];
   var packs = Math.round(selectedAmount / (500 / 15));
@@ -1171,6 +1202,7 @@ function setLang(next) {
   document.getElementById('lang-es').setAttribute('aria-pressed', next === 'es' ? 'true' : 'false');
   document.getElementById('lang-en').setAttribute('aria-pressed', next === 'en' ? 'true' : 'false');
   renderAmount();
+  renderProgress();
 }
 
 document.getElementById('lang-es').addEventListener('click', function () { setLang('es'); });
