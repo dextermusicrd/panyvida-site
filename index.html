@@ -261,7 +261,12 @@
     background:linear-gradient(90deg, var(--terra-deep), var(--terra));
     border-radius:999px; transition:width .8s ease;
   }
-  .bar-milestone{position:absolute; top:0; bottom:0; left:25%; width:2px; background:var(--olive-deep); opacity:.55}
+  /* Tick ruler: a small tick every US$50 (2.5% of the US$2,000 goal),
+     a stronger tick every US$250 (12.5%). */
+  .bar::before,.bar::after{content:""; position:absolute; inset:0; z-index:1; pointer-events:none; border-radius:inherit}
+  .bar::before{background-image:repeating-linear-gradient(90deg, color-mix(in srgb, var(--ink) 30%, transparent) 0 2px, transparent 2px 12.5%)}
+  .bar::after{background-image:repeating-linear-gradient(90deg, color-mix(in srgb, var(--ink) 16%, transparent) 0 1px, transparent 1px 2.5%)}
+  .bar-milestone{position:absolute; z-index:2; top:0; bottom:0; left:25%; width:3px; margin-left:-1px; background:var(--terra-deep); opacity:.85}
   .bar-raised{margin:0 0 10px; font-weight:800; color:var(--terra-deep); font-size:1rem}
   .mini-goal-raised{display:block; margin-top:10px; font-weight:800; color:var(--terra-deep); font-size:.95rem}
   .bar-marks{position:relative; height:44px; margin-top:8px; font-weight:700; font-size:.92rem}
@@ -270,6 +275,25 @@
   .bar-marks .m500{left:25%; color:var(--terra-deep)}
   .bar-marks .m2000{left:100%; transform:translateX(-100%); color:var(--olive-deep)}
   .bar-marks small{display:block; font-weight:600; color:var(--muted); font-size:.8rem}
+  .bar-marks .mark{color:var(--muted); font-size:.85rem; font-weight:600}
+  @media (max-width:640px){ .bar-marks .mark-minor{display:none} }
+  /* Full ladder of US$50 steps, from $0 to the US$2,000 big goal */
+  .goal-scale{margin-top:14px}
+  .goal-scale-title{margin:0 0 10px; font-weight:800; color:var(--olive-deep)}
+  .goal-steps{display:flex; flex-wrap:wrap; gap:6px; margin:0; padding:0; list-style:none}
+  .goal-steps li{
+    border:1.5px solid var(--line); border-radius:999px; padding:5px 11px;
+    font-size:.86rem; font-weight:600; color:var(--muted); background:var(--surface);
+    font-variant-numeric:tabular-nums; line-height:1.3; text-align:center;
+  }
+  .goal-steps li small{display:block; font-size:.72rem; font-weight:700}
+  .goal-steps li.is-first{border-color:var(--terra); color:var(--terra-deep); font-weight:800; background:var(--terra-soft)}
+  .goal-steps li.is-big{border-color:var(--olive); color:var(--olive-deep); font-weight:800; background:var(--olive-soft)}
+  .goal-steps li.is-reached{background:var(--terra); border-color:var(--terra); color:#fff; font-weight:800}
+  @media (prefers-color-scheme: dark){ .goal-steps li.is-reached{color:#221208} }
+  .goal-steps li.is-current{box-shadow:0 0 0 2px var(--bg), 0 0 0 4px var(--terra)}
+  .goal-scale-note{margin:12px 0 0; color:var(--muted); font-size:.95rem; max-width:46em}
+  .goal-scale-note b{color:var(--ink)}
   .goal-note{color:var(--muted); margin:6px 0 0; max-width:46em}
   .goal-note b{color:var(--ink)}
   .uses{display:flex; flex-wrap:wrap; gap:9px; margin:24px 0 0; padding:0; list-style:none}
@@ -425,6 +449,8 @@
           <span class="bar-marks" aria-hidden="true">
             <span class="m0">$0</span>
             <span class="m500">$500<small data-i18n="markFirst"></small></span>
+            <span class="mark" style="left:50%">$1,000</span>
+            <span class="mark" style="left:75%">$1,500</span>
             <span class="m2000">$2,000<small data-i18n="markBig"></small></span>
           </span>
         </a>
@@ -693,8 +719,19 @@
         </div>
         <div class="bar-marks" aria-hidden="true">
           <span class="m0">$0</span>
+          <span class="mark mark-minor" style="left:12.5%">$250</span>
           <span class="m500">$500<small data-i18n="markFirst"></small></span>
+          <span class="mark mark-minor" style="left:37.5%">$750</span>
+          <span class="mark" style="left:50%">$1,000</span>
+          <span class="mark mark-minor" style="left:62.5%">$1,250</span>
+          <span class="mark" style="left:75%">$1,500</span>
+          <span class="mark mark-minor" style="left:87.5%">$1,750</span>
           <span class="m2000">$2,000<small data-i18n="markBig"></small></span>
+        </div>
+        <div class="goal-scale">
+          <p class="goal-scale-title" data-i18n="scaleTitle"></p>
+          <ol class="goal-steps" id="goal-steps"></ol>
+          <p class="goal-scale-note" data-i18n="scaleNote"></p>
         </div>
         <p class="goal-note" data-i18n="goalNote"></p>
         <ul class="uses">
@@ -948,6 +985,9 @@ var STRINGS = {
     raisedLabel: 'Recaudado hasta ahora: US${raised} · la barra se llena en rojo con cada aporte',
     markFirst: 'primera entrega',
     markBig: 'meta grande',
+    scaleTitle: 'Escalones de US$50 en US$50',
+    scaleNote: 'Cada escalón es de <b>US$50</b>: $0, $50, $100, $150 y así hasta los <b>US$2,000</b>. Al llegar a <b>US$500</b> hacemos la primera entrega, y la meta grande es US$2,000. Cada escalón alcanzado se pinta en rojo, y <b>actualizamos el avance con cada aporte que recibimos</b>.',
+    scaleAria: 'Escalones de la meta, de 50 en 50 dólares, desde 0 hasta 2,000; primera entrega a los 500 y meta grande a los 2,000',
     goalNote: 'La meta de <b>US$500 (unos RD$30,250)</b> cubre unos <b>15 packs de comida</b> y el transporte para llevarlos. Es la primera vez que pedimos aportes de esta manera; <b>si la meta se supera, recibimos más con gratitud</b> para bendecir a más personas y más familias, y seguimos hacia los <b>US$2,000</b> para ampliar las entregas.',
     use1: 'Packs de comida y enlatados',
     use2: 'Medicamentos',
@@ -1093,6 +1133,9 @@ var STRINGS = {
     raisedLabel: 'Raised so far: US${raised} · the bar fills in red with every gift',
     markFirst: 'first delivery',
     markBig: 'big goal',
+    scaleTitle: 'Steps of US$50 at a time',
+    scaleNote: 'Each step is <b>US$50</b>: $0, $50, $100, $150 and so on up to <b>US$2,000</b>. When we reach <b>US$500</b> we make the first delivery, and the big goal is US$2,000. Every step reached turns red, and <b>we update the progress with every gift we receive</b>.',
+    scaleAria: 'Goal steps, 50 dollars at a time, from 0 to 2,000; first delivery at 500 and big goal at 2,000',
     goalNote: 'The <b>US$500 goal (about RD$30,250)</b> covers about <b>15 food packs</b> plus the transport to deliver them. This is the first time we are asking for support this way; <b>if we pass the goal, we gratefully receive more</b> to bless more people and more families, as we keep going toward <b>US$2,000</b> to expand the deliveries.',
     use1: 'Food packs and canned goods',
     use2: 'Medicine',
@@ -1171,6 +1214,31 @@ function renderProgress() {
   for (var k = 0; k < bars.length; k++) {
     bars[k].setAttribute('aria-label', s.barAria.replace('{raised}', raisedText));
   }
+  renderSteps();
+}
+
+/* Ladder of US$50 steps from $0 to the US$2,000 big goal.
+   US$500 is marked as the first delivery; reached steps turn red. */
+function renderSteps() {
+  var s = STRINGS[lang];
+  var list = document.getElementById('goal-steps');
+  if (!list) return;
+  list.setAttribute('aria-label', s.scaleAria);
+  var locale = lang === 'en' ? 'en-US' : 'es-DO';
+  var current = Math.max(0, Math.min(BIG_GOAL_USD, Math.floor(RAISED_USD / 50) * 50));
+  var html = '';
+  for (var amount = 0; amount <= BIG_GOAL_USD; amount += 50) {
+    var cls = '';
+    if (amount === 500) cls += ' is-first';
+    if (amount === BIG_GOAL_USD) cls += ' is-big';
+    if (RAISED_USD > 0 && amount > 0 && amount <= RAISED_USD) cls += ' is-reached';
+    if (amount === current) cls += ' is-current';
+    html += '<li class="' + cls.trim() + '">$' + amount.toLocaleString(locale);
+    if (amount === 500) html += '<small>' + s.markFirst + '</small>';
+    if (amount === BIG_GOAL_USD) html += '<small>' + s.markBig + '</small>';
+    html += '</li>';
+  }
+  list.innerHTML = html;
 }
 
 function renderAmount() {
